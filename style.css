@@ -93,7 +93,7 @@ nav :is(button,a):is(:hover,:focus-visible) {color:var(--night)}
 .explain p {max-width:48ch;text-wrap:pretty}
 .choices {display:flex;gap:0 2em;align-items:center;flex-wrap:wrap;font-size:var(--step);font-weight:560}
 .choices a {display:flex;align-items:center;gap:.45em;white-space:nowrap;border-bottom:1px solid currentColor}
-.choices a::after {content:"↗";transition:transform var(--cue) var(--curve)}
+.choices a::after {content:'';display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;background-color:currentColor;clip-path:polygon(12% 81%,75% 18%,28% 18%,28% 8%,92% 8%,92% 72%,82% 72%,82% 25%,19% 88%);transition:transform var(--cue) var(--curve)}
 .choices a:is(:hover,:focus-visible)::after {transform:translate(.15em,-.15em)}
 #groups {background:var(--soft);color:var(--night);padding:clamp(36px,4vw,80px) var(--margin) clamp(56px,8vw,140px)}
 #groups h2 {font-size:var(--h2);letter-spacing:-.045em;line-height:1.08;font-weight:630}
@@ -286,7 +286,7 @@ details[open] p {padding-bottom:24px;animation:open var(--cue) var(--curve)}
 .guide aside {position:sticky;top:24px}
 .guide img {max-height:46svh;object-fit:contain;object-position:left}
 .route ol {margin:0;padding:0;list-style:none;font:540 var(--h3)/1.13 var(--display);letter-spacing:-.02em}
-.route li+li::before {content:"↓";display:block;margin:.5em 0;font:400 .85em var(--body)}
+.route li+li::before {content:'';display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:none;background-color:currentColor;clip-path:polygon(5% 45%,77% 45%,48% 16%,55% 9%,96% 50%,55% 91%,48% 84%,77% 55%,5% 55%);rotate:90deg;display:block;margin:.5em 0;font:400 .85em var(--body)}
 .route img {margin-bottom:20px}
 .rooms,.albums,.photos,.turns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space) var(--gutter)}
 .rooms h2,.albums h2 {font:550 var(--h3)/1.15 var(--display);letter-spacing:-.03em}
@@ -449,3 +449,18 @@ details[open] p {padding-bottom:24px;animation:open var(--cue) var(--curve)}
   #groups .switch button {min-height:54px}
   #groups .choices a {min-height:44px}
 }
+
+/* Directional icons use the surrounding ink and scale with the label. */
+.id-arrow {
+  display:inline-block;
+  width:1em;
+  height:1em;
+  flex:none;
+  vertical-align:-.12em;
+  background-color:currentColor;
+  clip-path:polygon(5% 45%,77% 45%,48% 16%,55% 9%,96% 50%,55% 91%,48% 84%,77% 55%,5% 55%);
+}
+.id-arrow.id-left { rotate:180deg }
+.id-arrow.id-up { rotate:-90deg }
+.id-arrow.id-down { rotate:90deg }
+.id-arrow.id-diagonal { clip-path:polygon(12% 81%,75% 18%,28% 18%,28% 8%,92% 8%,92% 72%,82% 72%,82% 25%,19% 88%) }
